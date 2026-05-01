@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Template — Tài liệu đặc tả chỉnh sửa (VN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=3" />
+<script src="deck-stage.js"></script>
+
+<script>
+  /* =============================================================
+     Tweakable metadata — edited by Tweaks panel, persisted on disk
+     ============================================================= */
+  const DD_META = /*EDITMODE-BEGIN*/{
+    "docTitle": "Tài liệu thiết kế ",
+    "phase": "Phase 1.0",
+    "docDate": "2026\/04\/25",
+    "author": "NOD",
+    "headerMark": "NOD"
+  }/*EDITMODE-END*/;
+  window.DD_META = DD_META;
+</script>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ========== 1. COVER ========== -->
+  <section data-label="01 Cover" class="dd-cover">
+    <div class="dd-mark-top" data-bind="headerMark">NOD</div>
+    <div class="dd-rule"></div>
+    <h1>
+      <span data-bind="docTitle">Tài liệu đặc tả chỉnh sửa NOD</span><br/>
+      <span data-bind="phase" style="font-weight:500;font-size:0.8em;color:#3d3d3d;">
+        Nửa cuối năm tài chính 2025 — Phase 5.0
+      </span>
+    </h1>
+    <div class="dd-date" data-bind="docDate">Ngày 20 tháng 1 năm 2026</div>
+    <div class="dd-author" data-bind="author">NOD</div>
+  </section>
+
+  <!-- ========== 2. REVISION HISTORY ========== -->
+  <section data-label="02 Revision history">
+    <div class="dd-header">
+      <h2>Lịch sử chỉnh sửa</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <table class="dd-table zebra">
+      <thead>
+        <tr>
+          <th style="width:90px;" class="c">Phiên bản</th>
+          <th style="width:160px;" class="c">Ngày</th>
+          <th style="width:160px;">Người soạn</th>
+          <th style="width:160px;">Người kiểm tra</th>
+          <th>Nội dung chỉnh sửa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">0.1</td><td class="c">2025-12-10</td><td>—</td><td>—</td><td>Khởi tạo tài liệu, phác thảo mục lục.</td></tr>
+        <tr><td class="c">0.2</td><td class="c">2025-12-22</td><td>—</td><td>—</td><td>Bổ sung đặc tả API <span class="dd-kv"><b>/api/search/goods</b></span> cho section “Sắp kết thúc”.</td></tr>
+        <tr><td class="c">0.3</td><td class="c">2026-01-08</td><td>—</td><td>—</td><td>Cập nhật Global Navigation cho Android TV, bổ sung so sánh Before / After.</td></tr>
+        <tr><td class="c">0.4</td><td class="c">2026-01-15</td><td>—</td><td>—</td><td>Thêm đặc tả deep link, cập nhật XML schema <i>periodend.xml</i>.</td></tr>
+        <tr><td class="c">1.0</td><td class="c">2026-01-20</td><td>—</td><td>—</td><td>Bản phát hành chính thức gửi review nội bộ.</td></tr>
+      </tbody>
+    </table>
+    <div class="dd-pageno">2</div>
+  </section>
+
+  <!-- ========== 3. TABLE OF CONTENTS ========== -->
+  <section data-label="03 Table of contents">
+    <div class="dd-header">
+      <h2>Mục lục</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-toc">
+      <div class="toc-group">Phần 1 — Tổng quan</div>
+      <div class="toc-item"><span class="n">1.1</span><span class="t">Danh sách hạng mục chỉnh sửa</span><span class="p">5</span></div>
+      <div class="toc-item"><span class="n">1.2</span><span class="t">Phạm vi ảnh hưởng</span><span class="p">6</span></div>
+
+      <div class="toc-group">Phần 2 — Chi tiết chỉnh sửa</div>
+      <div class="toc-item"><span class="n">2.1</span><span class="t">Section “Mới phát hành”</span><span class="p">8</span></div>
+      <div class="toc-item"><span class="n">2.2</span><span class="t">Section “Sắp kết thúc”</span><span class="p">9</span></div>
+      <div class="toc-item"><span class="n">2.3</span><span class="t">API request <code>/api/search/goods</code></span><span class="p">10</span></div>
+      <div class="toc-item"><span class="n">2.4</span><span class="t">Đặc tả màn hình HOME</span><span class="p">11</span></div>
+
+      <div class="toc-group">Phần 3 — Luồng &amp; dữ liệu</div>
+      <div class="toc-item"><span class="n">3.1</span><span class="t">Flow xử lý deep link</span><span class="p">13</span></div>
+      <div class="toc-item"><span class="n">3.2</span><span class="t">Global Navigation — Before / After</span><span class="p">14</span></div>
+      <div class="toc-item"><span class="n">3.3</span><span class="t">Cấu trúc XML <code>periodend.xml</code></span><span class="p">15</span></div>
+
+      <div class="toc-group">Phần 4 — Phụ lục</div>
+      <div class="toc-item"><span class="n">A</span><span class="t">Ghi chú &amp; câu hỏi còn lại</span><span class="p">16</span></div>
+    </div>
+    <div class="dd-pageno">3</div>
+  </section>
+
+  <!-- ========== 4. SECTION DIVIDER — 1 ========== -->
+  <section data-label="04 Section 1 divider" class="dd-divider">
+    <div class="dd-sec-num">1</div>
+    <div class="dd-sec-title">Tổng quan</div>
+    <div class="dd-sec-sub">Danh sách hạng mục chỉnh sửa và phạm vi ảnh hưởng.</div>
+  </section>
+
+  <!-- ========== 5. CHANGE LIST TABLE ========== -->
+  <section data-label="05 Change list">
+    <div class="dd-header">
+      <h2>Danh sách hạng mục chỉnh sửa</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <table class="dd-table">
+      <thead>
+        <tr>
+          <th>Hạng mục chỉnh sửa</th>
+          <th style="width:130px;" class="c">Ứng dụng<br/>iOS</th>
+          <th style="width:130px;" class="c">Ứng dụng<br/>Android</th>
+          <th style="width:130px;" class="c">Ứng dụng<br/>Android TV</th>
+          <th style="width:130px;" class="c">Ứng dụng<br/>Fire TV</th>
+          <th style="width:120px;" class="c">Ưu tiên</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Hỗ trợ Xcode 26</td><td class="c"><span class="dd-dot"></span></td><td></td><td></td><td></td><td class="c">Cao</td></tr>
+        <tr><td>Hiển thị chương trình sắp phát sóng trên màn hình kết quả tìm kiếm</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">Trung bình</td></tr>
+        <tr><td>Hỗ trợ deep link cho ứng dụng (chỉ áp dụng cho trang series)</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td></td><td></td><td class="c">Cao</td></tr>
+        <tr><td>Thay đổi thiết kế Global Navigation trên Android TV</td><td></td><td></td><td class="c"><span class="dd-dot"></span></td><td></td><td class="c">Trung bình</td></tr>
+        <tr><td>Chuyển sang sử dụng API do dừng XML “Mới phát hành / Sắp kết thúc” trên Home</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">Cao</td></tr>
+        <tr><td>Thống nhất số lượng hiển thị tối đa trên banner Home (20 mục)</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">Thấp</td></tr>
+        <tr><td>Cập nhật chính sách cache cho danh sách chương trình (TTL 10 phút)</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">Trung bình</td></tr>
+      </tbody>
+    </table>
+    <p class="dd-note">Ký hiệu <span class="dd-dot"></span> : áp dụng cho nền tảng tương ứng. Ô trống: không áp dụng.</p>
+    <div class="dd-pageno">5</div>
+  </section>
+
+  <!-- ========== 6. SECTION DIVIDER — 2 ========== -->
+  <section data-label="06 Section 2 divider" class="dd-divider">
+    <div class="dd-sec-num">2</div>
+    <div class="dd-sec-title">Chi tiết chỉnh sửa</div>
+    <div class="dd-sec-sub">Đặc tả từng hạng mục, kèm mockup và API.</div>
+  </section>
+
+  <!-- ========== 7. SECTION DETAIL — SCREENSHOT + API TABLE ========== -->
+  <section data-label="07 Section moi phat hanh">
+    <div class="dd-header">
+      <h2>2.1 Section “Mới phát hành” (新着)</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-block">
+      <div class="dd-h3 dd-bullet">Chương trình mới phát hành (từ ngày hiện tại đến 5 ngày sau)</div>
+      <div class="dd-kv"><b>Nơi sử dụng:</b> HOME page</div>
+      <div class="dd-kv"><b>URL ngừng sử dụng:</b>
+        <span class="dd-url">https://example.com/share/static/resources/xml/goods/newrelease.xml</span>
+      </div>
+    </div>
+
+    <div class="dd-row dd-block" style="align-items:flex-start;">
+      <div style="flex:0 0 520px;">
+        <div class="dd-shot" style="height:220px;">
+          <div>
+            Screenshot here
+            <small>Banner “Mới phát hành” trên HOME · 520 × 220</small>
+          </div>
+        </div>
+        <div class="dd-caption">Hình 2.1 — Mockup banner “新着”.</div>
+      </div>
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">API request : <code>/api/search/goods</code></div>
+        <table class="dd-table">
+          <thead>
+            <tr>
+              <th style="width:220px;">Tham số</th>
+              <th style="width:260px;">Nội dung</th>
+              <th>Giá trị cài đặt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">sale_start_period__from</td><td>Số ngày từ khi bắt đầu bán</td><td class="mono">0</td></tr>
+            <tr><td class="mono">sale_start_period__to</td><td>Số ngày đến khi bắt đầu bán</td><td class="mono">5</td></tr>
+            <tr><td class="mono">s</td><td>Sort</td><td>title_alt, sub_title_alt, goods_id (thứ tự tên chương trình)</td></tr>
+            <tr><td class="mono">l</td><td>limit</td><td class="mono">1000</td></tr>
+            <tr><td class="mono">nl</td><td>no log</td><td class="mono">1</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">Lấy dữ liệu 6 ngày, hiển thị các chương trình có ngày bắt đầu bán trong khoảng này (giữ nguyên spec hiện tại).</p>
+      </div>
+    </div>
+    <div class="dd-pageno">8</div>
+  </section>
+
+  <!-- ========== 8. SECTION DETAIL — 2.2 SAP KET THUC ========== -->
+  <section data-label="08 Section sap ket thuc">
+    <div class="dd-header">
+      <h2>2.2 Section “Sắp kết thúc” (もうすぐ終了)</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-block">
+      <div class="dd-h3 dd-bullet">Sắp kết thúc phát sóng (từ ngày hiện tại đến 5 ngày trước)</div>
+      <div class="dd-kv"><b>Nơi sử dụng:</b> HOME page</div>
+      <div class="dd-kv"><b>URL ngừng sử dụng:</b>
+        <span class="dd-url">https://example.com/share/static/resources/xml/goods/periodend.xml</span>
+      </div>
+    </div>
+
+    <div class="dd-row dd-block" style="align-items:flex-start;">
+      <div style="flex:0 0 520px;">
+        <div class="dd-shot" style="height:220px;">
+          <div>
+            Screenshot here
+            <small>Banner “Sắp kết thúc” trên HOME · 520 × 220</small>
+          </div>
+        </div>
+        <div class="dd-caption">Hình 2.2 — Mockup banner “もうすぐ終了”.</div>
+      </div>
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">API request : <code>/api/search/goods</code></div>
+        <table class="dd-table">
+          <thead>
+            <tr>
+              <th style="width:220px;">Tham số</th>
+              <th style="width:260px;">Nội dung</th>
+              <th>Giá trị cài đặt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">sale_end_period__from</td><td>Số ngày từ kết thúc bán hàng</td><td class="mono">3</td></tr>
+            <tr><td class="mono">sale_end_period__to</td><td>Số ngày đến kết thúc bán hàng</td><td class="mono">5</td></tr>
+            <tr><td class="mono">s</td><td>Sort</td><td>title_alt, sub_title_alt, goods_id (thứ tự tên chương trình)</td></tr>
+            <tr><td class="mono">l</td><td>limit</td><td class="mono">1000</td></tr>
+            <tr><td class="mono">nl</td><td>no log</td><td class="mono">1</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">Lấy 8 ngày, tính toán và hiển thị phần kết thúc bán hàng đến 5 ngày sau (giữ nguyên spec hiện tại).</p>
+      </div>
+    </div>
+    <div class="dd-pageno">9</div>
+  </section>
+
+  <!-- ========== 9. API SPEC ========== -->
+  <section data-label="09 API spec">
+    <div class="dd-header">
+      <h2>2.3 API request / response — <code>/api/search/goods</code></h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-row" style="align-items:flex-start; gap:28px;">
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">Request header</div>
+        <table class="dd-table" style="margin-bottom:18px;">
+          <thead><tr><th style="width:220px;">Header</th><th>Giá trị</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">Accept</td><td class="mono">application/json</td></tr>
+            <tr><td class="mono">X-App-Platform</td><td class="mono">ios | android | androidtv | firetv</td></tr>
+            <tr><td class="mono">X-App-Version</td><td class="mono">x.y.z</td></tr>
+            <tr><td class="mono">Authorization</td><td class="mono">Bearer &lt;token&gt; (khi có login)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="dd-h3 dd-square">Query parameters</div>
+        <table class="dd-table">
+          <thead>
+            <tr>
+              <th style="width:230px;">Tham số</th>
+              <th style="width:90px;" class="c">Bắt buộc</th>
+              <th style="width:140px;">Kiểu</th>
+              <th>Mô tả</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">sale_start_period__from</td><td class="c">△</td><td class="mono">integer</td><td>Số ngày bắt đầu bán (offset ≥ 0). Chỉ dùng cho section “Mới phát hành”.</td></tr>
+            <tr><td class="mono">sale_start_period__to</td><td class="c">△</td><td class="mono">integer</td><td>Số ngày kết thúc phạm vi bắt đầu bán.</td></tr>
+            <tr><td class="mono">sale_end_period__from</td><td class="c">△</td><td class="mono">integer</td><td>Số ngày bắt đầu cho phạm vi kết thúc bán.</td></tr>
+            <tr><td class="mono">sale_end_period__to</td><td class="c">△</td><td class="mono">integer</td><td>Số ngày kết thúc cho phạm vi kết thúc bán.</td></tr>
+            <tr><td class="mono">s</td><td class="c">—</td><td class="mono">string[]</td><td>Thứ tự sort (CSV): <code>title_alt, sub_title_alt, goods_id</code>.</td></tr>
+            <tr><td class="mono">l</td><td class="c">—</td><td class="mono">integer</td><td>Giới hạn số bản ghi. Mặc định 1000.</td></tr>
+            <tr><td class="mono">nl</td><td class="c">—</td><td class="mono">0 | 1</td><td>1 = không ghi log (dùng cho gọi nội bộ).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="flex:0 0 600px;">
+        <div class="dd-h3 dd-square">Response sample (200 OK)</div>
+        <div class="dd-code"><span class="c">// application/json</span>
+{
+  <span class="tag">"total"</span>: <span class="s">124</span>,
+  <span class="tag">"items"</span>: [
+    {
+      <span class="tag">"goods_id"</span>:  <span class="s">"G000123"</span>,
+      <span class="tag">"title"</span>:     <span class="s">"番組タイトル"</span>,
+      <span class="tag">"title_alt"</span>: <span class="s">"Chương trình mẫu"</span>,
+      <span class="tag">"sale_start"</span>: <span class="s">"2026-01-18"</span>,
+      <span class="tag">"sale_end"</span>:   <span class="s">"2026-03-06"</span>,
+      <span class="tag">"thumb"</span>:      <span class="s">"https://.../thumb.jpg"</span>
+    }
+  ]
+}</div>
+
+        <div class="dd-h3 dd-square" style="margin-top:18px;">Mã lỗi chính</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:110px;" class="c">HTTP</th><th style="width:180px;">Mã nội bộ</th><th>Ý nghĩa</th></tr></thead>
+          <tbody>
+            <tr><td class="c">400</td><td class="mono">INVALID_PARAM</td><td>Tham số ngày không hợp lệ.</td></tr>
+            <tr><td class="c">401</td><td class="mono">UNAUTHORIZED</td><td>Thiếu / sai token.</td></tr>
+            <tr><td class="c">503</td><td class="mono">UPSTREAM_DOWN</td><td>Hệ thống tra cứu đang bảo trì.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dd-pageno">10</div>
+  </section>
+
+  <!-- ========== 10. SCREEN SPEC ========== -->
+  <section data-label="10 Screen spec HOME">
+    <div class="dd-header">
+      <h2>2.4 Đặc tả màn hình — HOME</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-row" style="align-items:flex-start;">
+      <div style="flex:0 0 620px;">
+        <div class="dd-shot" style="height:620px;">
+          <div>
+            Screenshot here
+            <small>Wireframe màn hình HOME · 620 × 620</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">Thành phần trên màn hình</div>
+        <table class="dd-table">
+          <thead>
+            <tr>
+              <th style="width:60px;" class="c">ID</th>
+              <th style="width:220px;">Thành phần</th>
+              <th style="width:160px;">Kiểu dữ liệu</th>
+              <th>Xử lý / API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="c">①</td><td>Global Navigation</td><td>Tĩnh</td><td>Danh sách tab từ file cấu hình <code>nav.json</code>.</td></tr>
+            <tr><td class="c">②</td><td>Hero banner</td><td>API</td><td><code>GET /api/banner/home</code>, TTL 5 phút.</td></tr>
+            <tr><td class="c">③</td><td>Section “Mới phát hành”</td><td>API</td><td><code>/api/search/goods</code> với tham số <code>sale_start_period__*</code>.</td></tr>
+            <tr><td class="c">④</td><td>Section “Sắp kết thúc”</td><td>API</td><td><code>/api/search/goods</code> với tham số <code>sale_end_period__*</code>.</td></tr>
+            <tr><td class="c">⑤</td><td>Section “Gợi ý cho bạn”</td><td>API</td><td><code>GET /api/recommend</code>, yêu cầu login.</td></tr>
+            <tr><td class="c">⑥</td><td>Footer</td><td>Tĩnh</td><td>Liên kết điều khoản, chính sách.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="dd-h3 dd-square" style="margin-top:18px;">Sự kiện</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:220px;">Sự kiện</th><th>Hành vi</th></tr></thead>
+          <tbody>
+            <tr><td>Tap item ③ / ④</td><td>Mở màn hình chi tiết chương trình (<code>/program/:goods_id</code>).</td></tr>
+            <tr><td>Kéo xuống refresh</td><td>Gọi lại toàn bộ API trong trang, bỏ cache.</td></tr>
+            <tr><td>Lỗi mạng</td><td>Hiển thị empty state + nút thử lại.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dd-pageno">11</div>
+  </section>
+
+  <!-- ========== 11. FLOW / SEQUENCE ========== -->
+  <section data-label="11 Flow deep link">
+    <div class="dd-header">
+      <h2>3.1 Flow xử lý — Deep link sang trang series</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-lanes" style="--cols:3;">
+      <div class="ln-head">
+        <div>Hệ điều hành / Browser</div>
+        <div>Ứng dụng NOD</div>
+        <div>Backend</div>
+      </div>
+
+      <div class="ln-row"><div class="step-n">①</div><div class="step-desc">Người dùng chạm vào link <code>nod://series/SXXX</code> từ trình duyệt hoặc email.</div></div>
+      <div class="ln-row"><div class="step-n">②</div><div class="step-desc">OS phân giải URL scheme → mở ứng dụng NOD. Nếu chưa cài, chuyển sang fallback <code>https://nod.example.com/series/SXXX</code>.</div></div>
+      <div class="ln-row"><div class="step-n">③</div><div class="step-desc">Ứng dụng đọc path, kiểm tra session hiện tại.</div></div>
+      <div class="ln-row"><div class="step-n">④</div><div class="step-desc">Gọi <code>GET /api/series/SXXX</code> kèm header nền tảng.</div></div>
+      <div class="ln-row"><div class="step-n">⑤</div><div class="step-desc">Backend trả metadata series + danh sách tập.</div></div>
+      <div class="ln-row"><div class="step-n">⑥</div><div class="step-desc">Ứng dụng render màn hình series, ghi analytics <code>deep_link_open</code>.</div></div>
+      <div class="ln-row"><div class="step-n">⑦</div><div class="step-desc">Trường hợp series không tồn tại (404) → chuyển về HOME và hiển thị toast “Không tìm thấy chương trình”.</div></div>
+    </div>
+    <div class="dd-pageno">13</div>
+  </section>
+
+  <!-- ========== 12. BEFORE / AFTER ========== -->
+  <section data-label="12 Before After Global Nav">
+    <div class="dd-header">
+      <h2>3.2 Global Navigation — So sánh Before / After (Android TV)</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-ba">
+      <div class="side">
+        <h4>Before — Phase 4.x</h4>
+        <div class="dd-shot" style="flex:1; min-height:300px;">
+          <div>Screenshot here<small>Global Navigation hiện tại · ngang, icon + chữ</small></div>
+        </div>
+        <ul style="margin:14px 0 0; padding-left:20px; font-size:22px; line-height:1.5;">
+          <li>Thanh nav ngang cố định trên cùng.</li>
+          <li>6 tab: Home / Mới / Thể loại / Tìm kiếm / Cài đặt / Tài khoản.</li>
+          <li>Icon hiển thị cùng nhãn chữ.</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="side">
+        <h4>After — Phase 5.0</h4>
+        <div class="dd-shot" style="flex:1; min-height:300px;">
+          <div>Screenshot here<small>Global Navigation mới · dọc, thu gọn ở trạng thái idle</small></div>
+        </div>
+        <ul style="margin:14px 0 0; padding-left:20px; font-size:22px; line-height:1.5;">
+          <li>Thanh nav dọc bên trái, thu gọn khi không focus.</li>
+          <li>5 tab (bỏ “Tài khoản” khỏi nav, chuyển vào Settings).</li>
+          <li>Chỉ hiển thị icon khi idle; mở rộng ra chữ khi focus.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd-pageno">14</div>
+  </section>
+
+  <!-- ========== 13. XML SCHEMA ========== -->
+  <section data-label="13 XML periodend">
+    <div class="dd-header">
+      <h2>3.3 Cấu trúc XML (ngừng sử dụng) — <code>periodend.xml</code></h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-row" style="align-items:stretch; gap:28px;">
+      <div style="flex:1 1 0;">
+        <div class="dd-h3 dd-square">Các phần tử chính</div>
+        <table class="dd-table">
+          <thead>
+            <tr>
+              <th style="width:220px;">Element</th>
+              <th style="width:160px;">Thuộc tính</th>
+              <th style="width:120px;">Kiểu</th>
+              <th>Mô tả</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="subhd"><td colspan="4">&lt;goods_list&gt; — root</td></tr>
+            <tr><td class="mono">goods_list</td><td class="mono">@updated</td><td class="mono">datetime</td><td>Thời điểm cập nhật file.</td></tr>
+            <tr><td class="mono">goods_list</td><td class="mono">@version</td><td class="mono">string</td><td>Phiên bản schema.</td></tr>
+            <tr class="subhd"><td colspan="4">&lt;goods&gt; — lặp lại, 0..N</td></tr>
+            <tr><td class="mono">goods</td><td class="mono">@id</td><td class="mono">string</td><td>Khoá chương trình (goods_id).</td></tr>
+            <tr><td class="mono">goods/title</td><td>—</td><td class="mono">string</td><td>Tên chương trình tiếng Nhật.</td></tr>
+            <tr><td class="mono">goods/title_alt</td><td>—</td><td class="mono">string</td><td>Tên chương trình ngôn ngữ khác (VN).</td></tr>
+            <tr><td class="mono">goods/sale_end</td><td>—</td><td class="mono">date</td><td>Ngày hết hạn bán.</td></tr>
+            <tr><td class="mono">goods/thumb</td><td class="mono">@w / @h</td><td class="mono">url / int</td><td>Ảnh đại diện.</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">File này sẽ được thay thế hoàn toàn bằng API <code>/api/search/goods</code> từ Phase 5.0.</p>
+      </div>
+      <div style="flex:0 0 640px;">
+        <div class="dd-h3 dd-square">XML sample</div>
+<div class="dd-code"><span class="c">&lt;!-- periodend.xml — legacy, read-only --&gt;</span>
+<span class="tag">&lt;goods_list</span> <span class="at">updated</span>=<span class="s">"2026-01-18T04:00:00+09:00"</span>
+            <span class="at">version</span>=<span class="s">"1.2"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;goods</span> <span class="at">id</span>=<span class="s">"G000123"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>番組タイトル<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;title_alt&gt;</span>Chương trình mẫu<span class="tag">&lt;/title_alt&gt;</span>
+    <span class="tag">&lt;sale_end&gt;</span>2026-03-06<span class="tag">&lt;/sale_end&gt;</span>
+    <span class="tag">&lt;thumb</span> <span class="at">w</span>=<span class="s">"480"</span> <span class="at">h</span>=<span class="s">"270"</span><span class="tag">&gt;</span>
+      https://.../thumb.jpg
+    <span class="tag">&lt;/thumb&gt;</span>
+  <span class="tag">&lt;/goods&gt;</span>
+  <span class="c">&lt;!-- ... --&gt;</span>
+<span class="tag">&lt;/goods_list&gt;</span></div>
+      </div>
+    </div>
+    <div class="dd-pageno">15</div>
+  </section>
+
+  <!-- ========== STATE DIAGRAM ========== -->
+  <section data-label="14 State diagram">
+    <div class="dd-header">
+      <h2>3.4 State diagram — Trạng thái phát sóng chương trình</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-row" style="align-items:flex-start; gap:28px;">
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">Bảng trạng thái &amp; chuyển đổi</div>
+        <div class="dd-states">
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S0</span>DRAFT</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_submit_for_review</td><td class="to">REVIEW</td><td>Editor gửi review nội dung.</td></tr>
+              <tr><td class="ev">evt_discard</td><td class="to">ARCHIVED</td><td>Huỷ bỏ bản nháp.</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S1</span>REVIEW</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_approve</td><td class="to">SCHEDULED</td><td>Reviewer duyệt, set ngày phát.</td></tr>
+              <tr><td class="ev">evt_reject</td><td class="to">DRAFT</td><td>Trả về chỉnh sửa.</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S2</span>SCHEDULED</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_sale_start_reached</td><td class="to">ON_SALE</td><td>Đến <code>sale_start</code>, job cron kích hoạt.</td></tr>
+              <tr><td class="ev">evt_cancel</td><td class="to">REVIEW</td><td>Huỷ lịch để sửa lại.</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S3</span>ON_SALE</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_sale_end_reached</td><td class="to">PERIOD_END</td><td>Chuyển vào "Sắp kết thúc" (2.2).</td></tr>
+              <tr><td class="ev">evt_force_stop</td><td class="to">ARCHIVED</td><td>Ngừng bán khẩn cấp (admin).</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S4</span>PERIOD_END</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_grace_expired</td><td class="to">ARCHIVED</td><td>Hết hạn hiển thị, xoá khỏi HOME.</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S5</span>ARCHIVED</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">—</td><td class="to">—</td><td>Trạng thái cuối (terminal). Không rollback.</td></tr>
+            </tbody></table></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div style="flex:0 0 520px;">
+        <div class="dd-h3 dd-square">Trạng thái hiển thị trên HOME</div>
+        <table class="dd-table">
+          <thead><tr><th>Trạng thái</th><th class="c">Section HOME hiển thị</th></tr></thead>
+          <tbody>
+            <tr><td><span class="dd-chip">S2</span>SCHEDULED</td><td class="c">—</td></tr>
+            <tr><td><span class="dd-chip">S3</span>ON_SALE</td><td class="c">Mới phát hành</td></tr>
+            <tr><td><span class="dd-chip">S4</span>PERIOD_END</td><td class="c">Sắp kết thúc</td></tr>
+            <tr><td><span class="dd-chip">S5</span>ARCHIVED</td><td class="c">—</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">Các trạng thái S0 / S1 là nội bộ CMS, không lộ ra app client.</p>
+      </div>
+    </div>
+    <div class="dd-pageno">17</div>
+  </section>
+
+  <!-- ========== ERD ========== -->
+  <section data-label="15 ERD">
+    <div class="dd-header">
+      <h2>3.5 ERD — Mô hình dữ liệu chương trình</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-erd" style="--cols:6;">
+
+      <div class="dd-entity">
+        <div class="nm">Goods <small>番組</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>goods_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title_alt</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>series_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>category_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>sale_start</span><span class="t">date</span></li>
+          <li><span class="k">—</span><span>sale_end</span><span class="t">date</span></li>
+          <li><span class="k">—</span><span>state</span><span class="t">enum(S0–S5)</span></li>
+          <li><span class="k">—</span><span>updated_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Series <small>シリーズ</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>series_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title_alt</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>episode_count</span><span class="t">integer</span></li>
+          <li><span class="k">—</span><span>description</span><span class="t">text</span></li>
+          <li><span class="k">—</span><span>created_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Category <small>ジャンル</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>category_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>name</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>name_alt</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>parent_id</span><span class="t">string?</span></li>
+          <li><span class="k">—</span><span>sort_order</span><span class="t">integer</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Thumb <small>サムネイル</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>thumb_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>goods_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>url</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>width</span><span class="t">integer</span></li>
+          <li><span class="k">—</span><span>height</span><span class="t">integer</span></li>
+          <li><span class="k">—</span><span>role</span><span class="t">enum</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">User <small>ユーザー</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>user_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>email</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>plan</span><span class="t">enum</span></li>
+          <li><span class="k">—</span><span>platform</span><span class="t">enum</span></li>
+          <li><span class="k">—</span><span>created_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Favorite <small>お気に入り</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>favorite_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>user_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>goods_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>added_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="dd-rels">
+      <b>Quan hệ:</b>
+      <code>Series (1)</code> ── <code>(N) Goods</code> ·
+      <code>Category (1)</code> ── <code>(N) Goods</code> ·
+      <code>Goods (1)</code> ── <code>(N) Thumb</code> ·
+      <code>User (1)</code> ── <code>(N) Favorite</code> ── <code>(1) Goods</code>
+    </div>
+    <div class="dd-pageno">18</div>
+  </section>
+
+  <!-- ========== TEST CASE MATRIX ========== -->
+  <section data-label="16 Test case matrix">
+    <div class="dd-header">
+      <h2>4.1 Test case matrix — Phase 5.0</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <table class="dd-table tc">
+      <thead>
+        <tr>
+          <th style="width:90px;">Test ID</th>
+          <th>Kịch bản kiểm thử</th>
+          <th style="width:140px;">Hạng mục</th>
+          <th style="width:80px;" class="c">Ưu tiên</th>
+          <th style="width:70px;" class="c">iOS</th>
+          <th style="width:70px;" class="c">Android</th>
+          <th style="width:70px;" class="c">AndTV</th>
+          <th style="width:70px;" class="c">FireTV</th>
+          <th style="width:130px;">Ghi chú</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="id">TC-01</td>
+          <td>HOME hiển thị section "Mới phát hành" từ API, ≤ 20 mục.</td>
+          <td>2.1 新着</td>
+          <td class="prio prio-H">Cao</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-NR"></td>
+          <td>FireTV đang chờ build.</td>
+        </tr>
+        <tr>
+          <td class="id">TC-02</td>
+          <td>Section "Sắp kết thúc" đọc đúng phạm vi <code>sale_end_period</code> (3–5 ngày).</td>
+          <td>2.2 もうすぐ終了</td>
+          <td class="prio prio-H">Cao</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-F"></td><td class="c res-NR"></td>
+          <td>AndTV lệch TZ +9h.</td>
+        </tr>
+        <tr>
+          <td class="id">TC-03</td>
+          <td>API <code>/api/search/goods</code> trả 400 khi <code>sale_end_period__from &lt; 0</code>.</td>
+          <td>2.3 API</td>
+          <td class="prio prio-H">Cao</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-04</td>
+          <td>Deep link <code>nod://series/SXXX</code> mở đúng màn hình series, ghi analytics.</td>
+          <td>3.1 Deep link</td>
+          <td class="prio prio-H">Cao</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-NA"></td><td class="c res-NA"></td>
+          <td>Không áp dụng TV.</td>
+        </tr>
+        <tr>
+          <td class="id">TC-05</td>
+          <td>Deep link tới series không tồn tại → toast + quay về HOME.</td>
+          <td>3.1 Deep link</td>
+          <td class="prio prio-M">TB</td>
+          <td class="c res-P"></td><td class="c res-F"></td><td class="c res-NA"></td><td class="c res-NA"></td>
+          <td>Android miss toast.</td>
+        </tr>
+        <tr>
+          <td class="id">TC-06</td>
+          <td>Global Navigation (AndTV) tự thu gọn sau 3 giây idle.</td>
+          <td>3.2 Nav</td>
+          <td class="prio prio-M">TB</td>
+          <td class="c res-NA"></td><td class="c res-NA"></td><td class="c res-P"></td><td class="c res-NA"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-07</td>
+          <td>Global Navigation mở rộng khi focus, label xuất hiện &lt; 150 ms.</td>
+          <td>3.2 Nav</td>
+          <td class="prio prio-M">TB</td>
+          <td class="c res-NA"></td><td class="c res-NA"></td><td class="c res-P"></td><td class="c res-NA"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-08</td>
+          <td>Cache danh sách chương trình: TTL 10 phút, pull-to-refresh bỏ cache.</td>
+          <td>Chung</td>
+          <td class="prio prio-M">TB</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-NR"></td>
+          <td>FireTV chờ.</td>
+        </tr>
+        <tr>
+          <td class="id">TC-09</td>
+          <td>Trạng thái ARCHIVED không xuất hiện ở bất kỳ section HOME nào.</td>
+          <td>3.4 State</td>
+          <td class="prio prio-H">Cao</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-10</td>
+          <td>Lỗi mạng → empty state + nút thử lại (mọi section HOME).</td>
+          <td>2.4 HOME</td>
+          <td class="prio prio-L">Thấp</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-NR"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-11</td>
+          <td>Xcode 26 build ra archive có thể upload TestFlight.</td>
+          <td>Build</td>
+          <td class="prio prio-H">Cao</td>
+          <td class="c res-P"></td><td class="c res-NA"></td><td class="c res-NA"></td><td class="c res-NA"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-12</td>
+          <td>Trạng thái PERIOD_END đúng thời điểm grace_expired → ARCHIVED.</td>
+          <td>3.4 State</td>
+          <td class="prio prio-M">TB</td>
+          <td class="c res-NR"></td><td class="c res-NR"></td><td class="c res-NR"></td><td class="c res-NR"></td>
+          <td>Chờ job cron.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="dd-note">
+      Ký hiệu: <span class="res-P"></span> Pass ·
+      <span class="res-F"></span> Fail ·
+      <span class="res-NA"></span> N/A ·
+      <span class="res-NR"></span> Not run yet.
+    </p>
+    <div class="dd-pageno">19</div>
+  </section>
+
+  <!-- ========== APPENDIX ========== -->
+  <section data-label="17 Appendix">
+    <div class="dd-header">
+      <h2>Phụ lục — Ghi chú &amp; câu hỏi còn lại</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-row" style="align-items:flex-start; gap:40px;">
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">Câu hỏi cần xác nhận</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:60px;" class="c">#</th><th>Câu hỏi</th><th style="width:200px;">Người phụ trách</th><th style="width:140px;" class="c">Hạn</th></tr></thead>
+          <tbody>
+            <tr><td class="c">Q1</td><td>Có giữ fallback XML trong 1 tháng sau khi bật API không?</td><td>—</td><td class="c">2026-02-05</td></tr>
+            <tr><td class="c">Q2</td><td>Android TV: kích thước icon tối thiểu khi Global Navigation thu gọn?</td><td>—</td><td class="c">2026-02-10</td></tr>
+            <tr><td class="c">Q3</td><td>Deep link: xử lý khi user chưa login — cho phép xem trailer hay bắt login trước?</td><td>—</td><td class="c">2026-02-12</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="flex:0 0 560px;">
+        <div class="dd-h3 dd-square">Thuật ngữ</div>
+        <table class="dd-table">
+          <tbody>
+            <tr><td style="width:180px;" class="mono">goods_id</td><td>Khoá định danh chương trình trong hệ thống.</td></tr>
+            <tr><td class="mono">TTL</td><td>Time-to-live — thời gian sống của cache.</td></tr>
+            <tr><td class="mono">Deep link</td><td>URL đưa người dùng vào một màn hình cụ thể trong app.</td></tr>
+            <tr><td class="mono">Global Navigation</td><td>Thanh điều hướng chính của ứng dụng.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="dd-h3 dd-square" style="margin-top:18px;">Tham chiếu</div>
+        <ul style="font-size:22px; line-height:1.55; margin:0; padding-left:24px;">
+          <li>Tài liệu tổng quan Phase 5.0 — <i>NOD_Phase5_Overview.pdf</i></li>
+          <li>Đặc tả API Search — <i>API_Search_Goods_v1.3.md</i></li>
+          <li>Hướng dẫn thiết kế UI — <i>NOD_UI_Guidelines.pdf</i></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd-pageno">20</div>
+  </section>
+
+</deck-stage>
+
+<!-- ==========  Tweaks panel  ========== -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="tweaks-panel.jsx" type="text/babel"></script>
+<script src="tweaks-app.jsx" type="text/babel" data-initial='{"docTitle":"Tài liệu đặc tả chỉnh sửa NOD","phase":"Nửa cuối năm tài chính 2025 — Phase 5.0","docDate":"Ngày 20 tháng 1 năm 2026","author":"NOD","headerMark":"NOD"}'></script>
+
+<script>
+/* apply metadata to every [data-bind] node and keep them in sync */
+(function(){
+  function apply(meta){
+    document.querySelectorAll('[data-bind]').forEach(n => {
+      const k = n.getAttribute('data-bind');
+      if (meta[k] != null) n.textContent = meta[k];
+    });
+  }
+  apply(DD_META);
+  window.addEventListener('dd-meta-changed', e => apply(e.detail));
+})();
+</script>
+
+</body>
+</html>

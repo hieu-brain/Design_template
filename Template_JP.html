@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<title>Template — 詳細設計書 (JP)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="deck-stage.js"></script>
+
+<style>
+  /* JP-first font stack override */
+  deck-stage > section { font-family: "Noto Sans JP", "Noto Sans", -apple-system, "Helvetica Neue", Arial, sans-serif; }
+</style>
+
+<script>
+  const DD_META = /*EDITMODE-BEGIN*/{
+    "docTitle":  "NOD 詳細設計書",
+    "phase":     "2025年度下期 — Phase 5.0",
+    "docDate":   "2026年1月20日",
+    "author":    "NOD",
+    "headerMark":"NOD"
+  }/*EDITMODE-END*/;
+  window.DD_META = DD_META;
+</script>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- 1. COVER -->
+  <section data-label="01 Cover" class="dd-cover">
+    <div class="dd-mark-top" data-bind="headerMark">NOD</div>
+    <div class="dd-rule"></div>
+    <h1>
+      <span data-bind="docTitle">NOD 詳細設計書</span><br/>
+      <span data-bind="phase" style="font-weight:500;font-size:0.8em;color:#3d3d3d;">
+        2025年度下期 — Phase 5.0
+      </span>
+    </h1>
+    <div class="dd-date" data-bind="docDate">2026年1月20日</div>
+    <div class="dd-author" data-bind="author">NOD</div>
+  </section>
+
+  <!-- 2. REVISION HISTORY -->
+  <section data-label="02 改訂履歴">
+    <div class="dd-header">
+      <h2>改訂履歴</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <table class="dd-table zebra">
+      <thead>
+        <tr>
+          <th style="width:90px;" class="c">版数</th>
+          <th style="width:160px;" class="c">日付</th>
+          <th style="width:160px;">作成者</th>
+          <th style="width:160px;">確認者</th>
+          <th>改訂内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">0.1</td><td class="c">2025-12-10</td><td>—</td><td>—</td><td>新規作成、目次構成のドラフト。</td></tr>
+        <tr><td class="c">0.2</td><td class="c">2025-12-22</td><td>—</td><td>—</td><td>「もうすぐ終了」セクション向け API <span class="dd-kv"><b>/api/search/goods</b></span> 仕様追記。</td></tr>
+        <tr><td class="c">0.3</td><td class="c">2026-01-08</td><td>—</td><td>—</td><td>Android TV のグローバルナビ更新、Before/After 比較を追加。</td></tr>
+        <tr><td class="c">0.4</td><td class="c">2026-01-15</td><td>—</td><td>—</td><td>ディープリンク仕様追加、<i>periodend.xml</i> スキーマ更新。</td></tr>
+        <tr><td class="c">1.0</td><td class="c">2026-01-20</td><td>—</td><td>—</td><td>社内レビュー用正式版。</td></tr>
+      </tbody>
+    </table>
+    <div class="dd-pageno">2</div>
+  </section>
+
+  <!-- 3. TOC -->
+  <section data-label="03 目次">
+    <div class="dd-header">
+      <h2>目次</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-toc">
+      <div class="toc-group">1. 概要</div>
+      <div class="toc-item"><span class="n">1.1</span><span class="t">改修項目一覧</span><span class="p">5</span></div>
+      <div class="toc-item"><span class="n">1.2</span><span class="t">影響範囲</span><span class="p">6</span></div>
+
+      <div class="toc-group">2. 改修詳細</div>
+      <div class="toc-item"><span class="n">2.1</span><span class="t">「新着」セクション</span><span class="p">8</span></div>
+      <div class="toc-item"><span class="n">2.2</span><span class="t">「もうすぐ終了」セクション</span><span class="p">9</span></div>
+      <div class="toc-item"><span class="n">2.3</span><span class="t">API request <code>/api/search/goods</code></span><span class="p">10</span></div>
+      <div class="toc-item"><span class="n">2.4</span><span class="t">HOME 画面仕様</span><span class="p">11</span></div>
+
+      <div class="toc-group">3. フロー &amp; データ</div>
+      <div class="toc-item"><span class="n">3.1</span><span class="t">ディープリンク処理フロー</span><span class="p">13</span></div>
+      <div class="toc-item"><span class="n">3.2</span><span class="t">グローバルナビ Before / After</span><span class="p">14</span></div>
+      <div class="toc-item"><span class="n">3.3</span><span class="t"><code>periodend.xml</code> データ構造</span><span class="p">15</span></div>
+
+      <div class="toc-group">4. 付録</div>
+      <div class="toc-item"><span class="n">A</span><span class="t">補足 &amp; 未決事項</span><span class="p">16</span></div>
+    </div>
+    <div class="dd-pageno">3</div>
+  </section>
+
+  <!-- 4. SECTION DIVIDER 1 -->
+  <section data-label="04 第1章" class="dd-divider">
+    <div class="dd-sec-num">1</div>
+    <div class="dd-sec-title">概要</div>
+    <div class="dd-sec-sub">改修項目一覧および影響範囲。</div>
+  </section>
+
+  <!-- 5. CHANGE LIST -->
+  <section data-label="05 改修項目">
+    <div class="dd-header">
+      <h2>改修項目一覧</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <table class="dd-table">
+      <thead>
+        <tr>
+          <th>改修項目</th>
+          <th style="width:130px;" class="c">iOS<br/>アプリ</th>
+          <th style="width:130px;" class="c">Android<br/>アプリ</th>
+          <th style="width:130px;" class="c">Android TV<br/>アプリ</th>
+          <th style="width:130px;" class="c">Fire TV<br/>アプリ</th>
+          <th style="width:120px;" class="c">優先度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Xcode 26 対応</td><td class="c"><span class="dd-dot"></span></td><td></td><td></td><td></td><td class="c">高</td></tr>
+        <tr><td>検索結果画面に放送予定番組を表示</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">中</td></tr>
+        <tr><td>アプリへのディープリンク対応(シリーズ画面のみ)</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td></td><td></td><td class="c">高</td></tr>
+        <tr><td>Android TV グローバルナビのデザイン変更</td><td></td><td></td><td class="c"><span class="dd-dot"></span></td><td></td><td class="c">中</td></tr>
+        <tr><td>Home「新着/もうすぐ終了」の XML 廃止 → API 利用への切替</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">高</td></tr>
+        <tr><td>Home バナー最大表示件数の統一(20件)</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">低</td></tr>
+        <tr><td>番組リストのキャッシュ方針更新(TTL 10 分)</td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c"><span class="dd-dot"></span></td><td class="c">中</td></tr>
+      </tbody>
+    </table>
+    <p class="dd-note"><span class="dd-dot"></span> : 対応対象プラットフォーム。空欄: 対象外。</p>
+    <div class="dd-pageno">5</div>
+  </section>
+
+  <!-- 6. SECTION DIVIDER 2 -->
+  <section data-label="06 第2章" class="dd-divider">
+    <div class="dd-sec-num">2</div>
+    <div class="dd-sec-title">改修詳細</div>
+    <div class="dd-sec-sub">各項目の仕様、モック、API。</div>
+  </section>
+
+  <!-- 7. SECTION 2.1 -->
+  <section data-label="07 新着">
+    <div class="dd-header">
+      <h2>2.1 「新着」セクション</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-block">
+      <div class="dd-h3 dd-bullet">新着配信番組(本日から5日後まで)</div>
+      <div class="dd-kv"><b>利用場所:</b> HOME ページ</div>
+      <div class="dd-kv"><b>廃止 URL:</b>
+        <span class="dd-url">https://example.com/share/static/resources/xml/goods/newrelease.xml</span>
+      </div>
+    </div>
+    <div class="dd-row dd-block" style="align-items:flex-start;">
+      <div style="flex:0 0 520px;">
+        <div class="dd-shot" style="height:220px;">
+          <div>Screenshot here<small>HOME「新着」バナー · 520 × 220</small></div>
+        </div>
+        <div class="dd-caption">図 2.1 — 「新着」バナーモック。</div>
+      </div>
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">API request : <code>/api/search/goods</code></div>
+        <table class="dd-table">
+          <thead><tr><th style="width:220px;">パラメーター</th><th style="width:260px;">内容</th><th>設定値</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">sale_start_period__from</td><td>販売開始からの日数</td><td class="mono">0</td></tr>
+            <tr><td class="mono">sale_start_period__to</td><td>販売開始までの日数</td><td class="mono">5</td></tr>
+            <tr><td class="mono">s</td><td>Sort</td><td>title_alt, sub_title_alt, goods_id(番組名順)</td></tr>
+            <tr><td class="mono">l</td><td>limit</td><td class="mono">1000</td></tr>
+            <tr><td class="mono">nl</td><td>no log</td><td class="mono">1</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">6日分取得し、該当期間に販売開始する番組を表示(現行仕様を踏襲)。</p>
+      </div>
+    </div>
+    <div class="dd-pageno">8</div>
+  </section>
+
+  <!-- 8. SECTION 2.2 -->
+  <section data-label="08 もうすぐ終了">
+    <div class="dd-header">
+      <h2>2.2 「もうすぐ終了」セクション</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-block">
+      <div class="dd-h3 dd-bullet">配信終了間近(本日から5日前まで)</div>
+      <div class="dd-kv"><b>利用場所:</b> HOME ページ</div>
+      <div class="dd-kv"><b>廃止 URL:</b>
+        <span class="dd-url">https://example.com/share/static/resources/xml/goods/periodend.xml</span>
+      </div>
+    </div>
+    <div class="dd-row dd-block" style="align-items:flex-start;">
+      <div style="flex:0 0 520px;">
+        <div class="dd-shot" style="height:220px;">
+          <div>Screenshot here<small>HOME「もうすぐ終了」バナー · 520 × 220</small></div>
+        </div>
+        <div class="dd-caption">図 2.2 — 「もうすぐ終了」バナーモック。</div>
+      </div>
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">API request : <code>/api/search/goods</code></div>
+        <table class="dd-table">
+          <thead><tr><th style="width:220px;">パラメーター</th><th style="width:260px;">内容</th><th>設定値</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">sale_end_period__from</td><td>販売終了からの日数</td><td class="mono">3</td></tr>
+            <tr><td class="mono">sale_end_period__to</td><td>販売終了までの日数</td><td class="mono">5</td></tr>
+            <tr><td class="mono">s</td><td>Sort</td><td>title_alt, sub_title_alt, goods_id(番組名順)</td></tr>
+            <tr><td class="mono">l</td><td>limit</td><td class="mono">1000</td></tr>
+            <tr><td class="mono">nl</td><td>no log</td><td class="mono">1</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">8日分取得し、5日後までに販売終了する番組を表示(現行仕様を踏襲)。</p>
+      </div>
+    </div>
+    <div class="dd-pageno">9</div>
+  </section>
+
+  <!-- 9. API SPEC -->
+  <section data-label="09 API仕様">
+    <div class="dd-header">
+      <h2>2.3 API request / response — <code>/api/search/goods</code></h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-row" style="align-items:flex-start; gap:28px;">
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">Request header</div>
+        <table class="dd-table" style="margin-bottom:18px;">
+          <thead><tr><th style="width:220px;">Header</th><th>値</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">Accept</td><td class="mono">application/json</td></tr>
+            <tr><td class="mono">X-App-Platform</td><td class="mono">ios | android | androidtv | firetv</td></tr>
+            <tr><td class="mono">X-App-Version</td><td class="mono">x.y.z</td></tr>
+            <tr><td class="mono">Authorization</td><td class="mono">Bearer &lt;token&gt; (ログイン時)</td></tr>
+          </tbody>
+        </table>
+        <div class="dd-h3 dd-square">Query parameters</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:230px;">パラメーター</th><th style="width:90px;" class="c">必須</th><th style="width:140px;">型</th><th>説明</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">sale_start_period__from</td><td class="c">△</td><td class="mono">integer</td><td>販売開始オフセット(≥ 0)。「新着」用。</td></tr>
+            <tr><td class="mono">sale_start_period__to</td><td class="c">△</td><td class="mono">integer</td><td>販売開始範囲の終端。</td></tr>
+            <tr><td class="mono">sale_end_period__from</td><td class="c">△</td><td class="mono">integer</td><td>販売終了範囲の開始。</td></tr>
+            <tr><td class="mono">sale_end_period__to</td><td class="c">△</td><td class="mono">integer</td><td>販売終了範囲の終端。</td></tr>
+            <tr><td class="mono">s</td><td class="c">—</td><td class="mono">string[]</td><td>ソート順(CSV)。</td></tr>
+            <tr><td class="mono">l</td><td class="c">—</td><td class="mono">integer</td><td>取得件数上限。既定 1000。</td></tr>
+            <tr><td class="mono">nl</td><td class="c">—</td><td class="mono">0 | 1</td><td>1 = ログ出力なし(内部呼出用)。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:0 0 600px;">
+        <div class="dd-h3 dd-square">Response sample (200 OK)</div>
+        <div class="dd-code"><span class="c">// application/json</span>
+{
+  <span class="tag">"total"</span>: <span class="s">124</span>,
+  <span class="tag">"items"</span>: [
+    {
+      <span class="tag">"goods_id"</span>:  <span class="s">"G000123"</span>,
+      <span class="tag">"title"</span>:     <span class="s">"番組タイトル"</span>,
+      <span class="tag">"title_alt"</span>: <span class="s">"Program sample"</span>,
+      <span class="tag">"sale_start"</span>: <span class="s">"2026-01-18"</span>,
+      <span class="tag">"sale_end"</span>:   <span class="s">"2026-03-06"</span>,
+      <span class="tag">"thumb"</span>:      <span class="s">"https://.../thumb.jpg"</span>
+    }
+  ]
+}</div>
+        <div class="dd-h3 dd-square" style="margin-top:18px;">主なエラーコード</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:110px;" class="c">HTTP</th><th style="width:180px;">内部コード</th><th>意味</th></tr></thead>
+          <tbody>
+            <tr><td class="c">400</td><td class="mono">INVALID_PARAM</td><td>日付パラメーター不正。</td></tr>
+            <tr><td class="c">401</td><td class="mono">UNAUTHORIZED</td><td>トークンなし / 不正。</td></tr>
+            <tr><td class="c">503</td><td class="mono">UPSTREAM_DOWN</td><td>上流システムメンテ中。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dd-pageno">10</div>
+  </section>
+
+  <!-- 10. SCREEN SPEC -->
+  <section data-label="10 HOME画面仕様">
+    <div class="dd-header">
+      <h2>2.4 画面仕様 — HOME</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-row" style="align-items:flex-start;">
+      <div style="flex:0 0 620px;">
+        <div class="dd-shot" style="height:620px;">
+          <div>Screenshot here<small>HOME 画面ワイヤーフレーム · 620 × 620</small></div>
+        </div>
+      </div>
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">画面構成要素</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:60px;" class="c">ID</th><th style="width:220px;">要素</th><th style="width:160px;">データ種別</th><th>処理 / API</th></tr></thead>
+          <tbody>
+            <tr><td class="c">①</td><td>グローバルナビ</td><td>静的</td><td>タブ一覧は <code>nav.json</code> から読込。</td></tr>
+            <tr><td class="c">②</td><td>ヒーローバナー</td><td>API</td><td><code>GET /api/banner/home</code>、TTL 5 分。</td></tr>
+            <tr><td class="c">③</td><td>「新着」セクション</td><td>API</td><td><code>/api/search/goods</code> + <code>sale_start_period__*</code>。</td></tr>
+            <tr><td class="c">④</td><td>「もうすぐ終了」セクション</td><td>API</td><td><code>/api/search/goods</code> + <code>sale_end_period__*</code>。</td></tr>
+            <tr><td class="c">⑤</td><td>「おすすめ」セクション</td><td>API</td><td><code>GET /api/recommend</code>、ログイン必須。</td></tr>
+            <tr><td class="c">⑥</td><td>フッター</td><td>静的</td><td>利用規約 / プライバシー等のリンク。</td></tr>
+          </tbody>
+        </table>
+        <div class="dd-h3 dd-square" style="margin-top:18px;">イベント</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:220px;">イベント</th><th>挙動</th></tr></thead>
+          <tbody>
+            <tr><td>③ / ④ タップ</td><td>番組詳細画面へ遷移(<code>/program/:goods_id</code>)。</td></tr>
+            <tr><td>プルダウン更新</td><td>ページ内全 API を再取得、キャッシュ無視。</td></tr>
+            <tr><td>ネットワークエラー</td><td>空状態 + 再試行ボタンを表示。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dd-pageno">11</div>
+  </section>
+
+  <!-- 11. FLOW -->
+  <section data-label="11 ディープリンク">
+    <div class="dd-header">
+      <h2>3.1 処理フロー — シリーズ画面へのディープリンク</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-lanes" style="--cols:3;">
+      <div class="ln-head">
+        <div>OS / ブラウザ</div>
+        <div>NOD アプリ</div>
+        <div>バックエンド</div>
+      </div>
+      <div class="ln-row"><div class="step-n">①</div><div class="step-desc">利用者がブラウザ / メールの <code>nod://series/SXXX</code> リンクをタップ。</div></div>
+      <div class="ln-row"><div class="step-n">②</div><div class="step-desc">OS が URL スキームを解決し NOD アプリを起動。未インストール時は <code>https://nod.example.com/series/SXXX</code> にフォールバック。</div></div>
+      <div class="ln-row"><div class="step-n">③</div><div class="step-desc">アプリが path を解析、セッション状態を確認。</div></div>
+      <div class="ln-row"><div class="step-n">④</div><div class="step-desc"><code>GET /api/series/SXXX</code> をプラットフォームヘッダー付きで呼出。</div></div>
+      <div class="ln-row"><div class="step-n">⑤</div><div class="step-desc">バックエンドがシリーズメタデータとエピソード一覧を返却。</div></div>
+      <div class="ln-row"><div class="step-n">⑥</div><div class="step-desc">アプリがシリーズ画面を描画、<code>deep_link_open</code> のアナリティクスを送信。</div></div>
+      <div class="ln-row"><div class="step-n">⑦</div><div class="step-desc">シリーズが存在しない場合(404)、HOME に戻しトースト「番組が見つかりません」を表示。</div></div>
+    </div>
+    <div class="dd-pageno">13</div>
+  </section>
+
+  <!-- 12. BEFORE AFTER -->
+  <section data-label="12 ナビBefore/After">
+    <div class="dd-header">
+      <h2>3.2 グローバルナビ — Before / After(Android TV)</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-ba">
+      <div class="side">
+        <h4>Before — Phase 4.x</h4>
+        <div class="dd-shot" style="flex:1; min-height:300px;">
+          <div>Screenshot here<small>現行グローバルナビ · 横配置、アイコン + ラベル</small></div>
+        </div>
+        <ul style="margin:14px 0 0; padding-left:20px; font-size:22px; line-height:1.5;">
+          <li>画面上部に固定の横型ナビ。</li>
+          <li>6 タブ:Home / 新着 / ジャンル / 検索 / 設定 / アカウント。</li>
+          <li>アイコン + ラベル常時表示。</li>
+        </ul>
+      </div>
+      <div class="arrow">→</div>
+      <div class="side">
+        <h4>After — Phase 5.0</h4>
+        <div class="dd-shot" style="flex:1; min-height:300px;">
+          <div>Screenshot here<small>新グローバルナビ · 左縦型、アイドル時は縮小</small></div>
+        </div>
+        <ul style="margin:14px 0 0; padding-left:20px; font-size:22px; line-height:1.5;">
+          <li>画面左側の縦型ナビ、非フォーカス時は縮小。</li>
+          <li>5 タブ(「アカウント」を設定画面内へ移動)。</li>
+          <li>アイドル時アイコンのみ、フォーカス時にラベル展開。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd-pageno">14</div>
+  </section>
+
+  <!-- 13. XML -->
+  <section data-label="13 XML構造">
+    <div class="dd-header">
+      <h2>3.3 XML データ構造(廃止予定) — <code>periodend.xml</code></h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-row" style="align-items:stretch; gap:28px;">
+      <div style="flex:1 1 0;">
+        <div class="dd-h3 dd-square">主な要素</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:220px;">Element</th><th style="width:160px;">属性</th><th style="width:120px;">型</th><th>説明</th></tr></thead>
+          <tbody>
+            <tr class="subhd"><td colspan="4">&lt;goods_list&gt; — root</td></tr>
+            <tr><td class="mono">goods_list</td><td class="mono">@updated</td><td class="mono">datetime</td><td>ファイル更新時刻。</td></tr>
+            <tr><td class="mono">goods_list</td><td class="mono">@version</td><td class="mono">string</td><td>スキーマ版数。</td></tr>
+            <tr class="subhd"><td colspan="4">&lt;goods&gt; — 繰返し, 0..N</td></tr>
+            <tr><td class="mono">goods</td><td class="mono">@id</td><td class="mono">string</td><td>番組キー(goods_id)。</td></tr>
+            <tr><td class="mono">goods/title</td><td>—</td><td class="mono">string</td><td>番組名(日本語)。</td></tr>
+            <tr><td class="mono">goods/title_alt</td><td>—</td><td class="mono">string</td><td>別言語タイトル。</td></tr>
+            <tr><td class="mono">goods/sale_end</td><td>—</td><td class="mono">date</td><td>販売終了日。</td></tr>
+            <tr><td class="mono">goods/thumb</td><td class="mono">@w / @h</td><td class="mono">url / int</td><td>サムネイル。</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">本ファイルは Phase 5.0 より <code>/api/search/goods</code> に完全置換予定。</p>
+      </div>
+      <div style="flex:0 0 640px;">
+        <div class="dd-h3 dd-square">XML sample</div>
+<div class="dd-code"><span class="c">&lt;!-- periodend.xml — legacy, read-only --&gt;</span>
+<span class="tag">&lt;goods_list</span> <span class="at">updated</span>=<span class="s">"2026-01-18T04:00:00+09:00"</span>
+            <span class="at">version</span>=<span class="s">"1.2"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;goods</span> <span class="at">id</span>=<span class="s">"G000123"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>番組タイトル<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;title_alt&gt;</span>Program sample<span class="tag">&lt;/title_alt&gt;</span>
+    <span class="tag">&lt;sale_end&gt;</span>2026-03-06<span class="tag">&lt;/sale_end&gt;</span>
+    <span class="tag">&lt;thumb</span> <span class="at">w</span>=<span class="s">"480"</span> <span class="at">h</span>=<span class="s">"270"</span><span class="tag">&gt;</span>
+      https://.../thumb.jpg
+    <span class="tag">&lt;/thumb&gt;</span>
+  <span class="tag">&lt;/goods&gt;</span>
+  <span class="c">&lt;!-- ... --&gt;</span>
+<span class="tag">&lt;/goods_list&gt;</span></div>
+      </div>
+    </div>
+    <div class="dd-pageno">15</div>
+  </section>
+
+  <!-- ========== STATE DIAGRAM ========== -->
+  <section data-label="14 状態遷移">
+    <div class="dd-header">
+      <h2>3.4 状態遷移図 — 番組配信ステート</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-row" style="align-items:flex-start; gap:28px;">
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">状態 &amp; 遷移一覧</div>
+        <div class="dd-states">
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S0</span>DRAFT</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_submit_for_review</td><td class="to">REVIEW</td><td>エディタがレビュー申請。</td></tr>
+              <tr><td class="ev">evt_discard</td><td class="to">ARCHIVED</td><td>下書きを破棄。</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S1</span>REVIEW</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_approve</td><td class="to">SCHEDULED</td><td>承認し配信日を設定。</td></tr>
+              <tr><td class="ev">evt_reject</td><td class="to">DRAFT</td><td>差戻し修正依頼。</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S2</span>SCHEDULED</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_sale_start_reached</td><td class="to">ON_SALE</td><td><code>sale_start</code> 到達、cron 起動。</td></tr>
+              <tr><td class="ev">evt_cancel</td><td class="to">REVIEW</td><td>スケジュールを取消し再編集。</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S3</span>ON_SALE</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_sale_end_reached</td><td class="to">PERIOD_END</td><td>「もうすぐ終了」(2.2) に遷移。</td></tr>
+              <tr><td class="ev">evt_force_stop</td><td class="to">ARCHIVED</td><td>管理者による緊急停止。</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S4</span>PERIOD_END</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">evt_grace_expired</td><td class="to">ARCHIVED</td><td>猶予期間終了、HOME から削除。</td></tr>
+            </tbody></table></div>
+          </div>
+
+          <div class="dd-state-row">
+            <div class="nm"><span class="badge">S5</span>ARCHIVED</div>
+            <div class="tr"><table><tbody>
+              <tr><td class="ev">—</td><td class="to">—</td><td>終端状態。ロールバック不可。</td></tr>
+            </tbody></table></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div style="flex:0 0 520px;">
+        <div class="dd-h3 dd-square">HOME 表示マッピング</div>
+        <table class="dd-table">
+          <thead><tr><th>状態</th><th class="c">HOME セクション</th></tr></thead>
+          <tbody>
+            <tr><td><span class="dd-chip">S2</span>SCHEDULED</td><td class="c">—</td></tr>
+            <tr><td><span class="dd-chip">S3</span>ON_SALE</td><td class="c">新着</td></tr>
+            <tr><td><span class="dd-chip">S4</span>PERIOD_END</td><td class="c">もうすぐ終了</td></tr>
+            <tr><td><span class="dd-chip">S5</span>ARCHIVED</td><td class="c">—</td></tr>
+          </tbody>
+        </table>
+        <p class="dd-note">S0 / S1 は CMS 内部状態、クライアントには公開しない。</p>
+      </div>
+    </div>
+    <div class="dd-pageno">17</div>
+  </section>
+
+  <!-- ========== ERD ========== -->
+  <section data-label="15 ERD">
+    <div class="dd-header">
+      <h2>3.5 ERD — 番組データモデル</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <div class="dd-erd" style="--cols:6;">
+
+      <div class="dd-entity">
+        <div class="nm">Goods <small>番組</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>goods_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title_alt</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>series_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>category_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>sale_start</span><span class="t">date</span></li>
+          <li><span class="k">—</span><span>sale_end</span><span class="t">date</span></li>
+          <li><span class="k">—</span><span>state</span><span class="t">enum(S0–S5)</span></li>
+          <li><span class="k">—</span><span>updated_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Series <small>シリーズ</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>series_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>title_alt</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>episode_count</span><span class="t">integer</span></li>
+          <li><span class="k">—</span><span>description</span><span class="t">text</span></li>
+          <li><span class="k">—</span><span>created_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Category <small>ジャンル</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>category_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>name</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>name_alt</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>parent_id</span><span class="t">string?</span></li>
+          <li><span class="k">—</span><span>sort_order</span><span class="t">integer</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Thumb <small>サムネイル</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>thumb_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>goods_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>url</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>width</span><span class="t">integer</span></li>
+          <li><span class="k">—</span><span>height</span><span class="t">integer</span></li>
+          <li><span class="k">—</span><span>role</span><span class="t">enum</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">User <small>ユーザー</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>user_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>email</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>plan</span><span class="t">enum</span></li>
+          <li><span class="k">—</span><span>platform</span><span class="t">enum</span></li>
+          <li><span class="k">—</span><span>created_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+      <div class="dd-entity">
+        <div class="nm">Favorite <small>お気に入り</small></div>
+        <ul>
+          <li><span class="k pk">PK</span><span>favorite_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>user_id</span><span class="t">string</span></li>
+          <li><span class="k">FK</span><span>goods_id</span><span class="t">string</span></li>
+          <li><span class="k">—</span><span>added_at</span><span class="t">datetime</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="dd-rels">
+      <b>リレーション:</b>
+      <code>Series (1)</code> ── <code>(N) Goods</code> ·
+      <code>Category (1)</code> ── <code>(N) Goods</code> ·
+      <code>Goods (1)</code> ── <code>(N) Thumb</code> ·
+      <code>User (1)</code> ── <code>(N) Favorite</code> ── <code>(1) Goods</code>
+    </div>
+    <div class="dd-pageno">18</div>
+  </section>
+
+  <!-- ========== TEST CASE MATRIX ========== -->
+  <section data-label="16 テスト一覧">
+    <div class="dd-header">
+      <h2>4.1 テストケース一覧 — Phase 5.0</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+
+    <table class="dd-table tc">
+      <thead>
+        <tr>
+          <th style="width:90px;">Test ID</th>
+          <th>テスト内容</th>
+          <th style="width:140px;">対象項目</th>
+          <th style="width:80px;" class="c">優先度</th>
+          <th style="width:70px;" class="c">iOS</th>
+          <th style="width:70px;" class="c">Android</th>
+          <th style="width:70px;" class="c">AndTV</th>
+          <th style="width:70px;" class="c">FireTV</th>
+          <th style="width:130px;">備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="id">TC-01</td>
+          <td>HOME「新着」セクションが API から ≤ 20 件表示される。</td>
+          <td>2.1 新着</td>
+          <td class="prio prio-H">高</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-NR"></td>
+          <td>FireTV ビルド待ち。</td>
+        </tr>
+        <tr>
+          <td class="id">TC-02</td>
+          <td>「もうすぐ終了」が <code>sale_end_period</code>(3〜5日)を正しく取得。</td>
+          <td>2.2 もうすぐ終了</td>
+          <td class="prio prio-H">高</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-F"></td><td class="c res-NR"></td>
+          <td>AndTV で TZ +9h ずれ。</td>
+        </tr>
+        <tr>
+          <td class="id">TC-03</td>
+          <td><code>/api/search/goods</code> が <code>sale_end_period__from &lt; 0</code> で 400。</td>
+          <td>2.3 API</td>
+          <td class="prio prio-H">高</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-04</td>
+          <td>ディープリンク <code>nod://series/SXXX</code> でシリーズ画面遷移、アナリティクス記録。</td>
+          <td>3.1 Deep link</td>
+          <td class="prio prio-H">高</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-NA"></td><td class="c res-NA"></td>
+          <td>TV 対象外。</td>
+        </tr>
+        <tr>
+          <td class="id">TC-05</td>
+          <td>存在しないシリーズへのディープリンク → トースト表示後 HOME へ。</td>
+          <td>3.1 Deep link</td>
+          <td class="prio prio-M">中</td>
+          <td class="c res-P"></td><td class="c res-F"></td><td class="c res-NA"></td><td class="c res-NA"></td>
+          <td>Android トースト未実装。</td>
+        </tr>
+        <tr>
+          <td class="id">TC-06</td>
+          <td>AndTV グローバルナビが 3 秒アイドルで自動縮小。</td>
+          <td>3.2 Nav</td>
+          <td class="prio prio-M">中</td>
+          <td class="c res-NA"></td><td class="c res-NA"></td><td class="c res-P"></td><td class="c res-NA"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-07</td>
+          <td>フォーカス時ラベル展開 &lt; 150 ms。</td>
+          <td>3.2 Nav</td>
+          <td class="prio prio-M">中</td>
+          <td class="c res-NA"></td><td class="c res-NA"></td><td class="c res-P"></td><td class="c res-NA"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-08</td>
+          <td>番組リストキャッシュ TTL 10 分、pull-to-refresh でキャッシュ破棄。</td>
+          <td>共通</td>
+          <td class="prio prio-M">中</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-NR"></td>
+          <td>FireTV 待ち。</td>
+        </tr>
+        <tr>
+          <td class="id">TC-09</td>
+          <td>ARCHIVED 状態は HOME のいずれのセクションにも現れない。</td>
+          <td>3.4 State</td>
+          <td class="prio prio-H">高</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-10</td>
+          <td>ネットワークエラー時、空状態 + 再試行ボタン表示(全 HOME セクション)。</td>
+          <td>2.4 HOME</td>
+          <td class="prio prio-L">低</td>
+          <td class="c res-P"></td><td class="c res-P"></td><td class="c res-P"></td><td class="c res-NR"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-11</td>
+          <td>Xcode 26 でビルドした archive が TestFlight にアップロード可能。</td>
+          <td>Build</td>
+          <td class="prio prio-H">高</td>
+          <td class="c res-P"></td><td class="c res-NA"></td><td class="c res-NA"></td><td class="c res-NA"></td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td class="id">TC-12</td>
+          <td>PERIOD_END から grace_expired 到達で ARCHIVED に遷移。</td>
+          <td>3.4 State</td>
+          <td class="prio prio-M">中</td>
+          <td class="c res-NR"></td><td class="c res-NR"></td><td class="c res-NR"></td><td class="c res-NR"></td>
+          <td>cron 待ち。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="dd-note">
+      凡例: <span class="res-P"></span> Pass ·
+      <span class="res-F"></span> Fail ·
+      <span class="res-NA"></span> N/A ·
+      <span class="res-NR"></span> 未実施。
+    </p>
+    <div class="dd-pageno">19</div>
+  </section>
+
+  <!-- ========== APPENDIX ========== -->
+  <section data-label="17 付録">
+    <div class="dd-header">
+      <h2>付録 — 補足 &amp; 未決事項</h2>
+      <div class="dd-mark" data-bind="headerMark">NOD</div>
+    </div>
+    <div class="dd-row" style="align-items:flex-start; gap:40px;">
+      <div class="dd-grow">
+        <div class="dd-h3 dd-square">未決事項</div>
+        <table class="dd-table">
+          <thead><tr><th style="width:60px;" class="c">#</th><th>内容</th><th style="width:200px;">担当</th><th style="width:140px;" class="c">期限</th></tr></thead>
+          <tbody>
+            <tr><td class="c">Q1</td><td>API 切替後、XML のフォールバックを 1ヶ月維持するか?</td><td>—</td><td class="c">2026-02-05</td></tr>
+            <tr><td class="c">Q2</td><td>Android TV 縮小時のナビアイコン最小サイズ?</td><td>—</td><td class="c">2026-02-10</td></tr>
+            <tr><td class="c">Q3</td><td>ディープリンク: 未ログイン時の扱い(試聴許可 or ログイン強制)?</td><td>—</td><td class="c">2026-02-12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="flex:0 0 560px;">
+        <div class="dd-h3 dd-square">用語</div>
+        <table class="dd-table">
+          <tbody>
+            <tr><td style="width:180px;" class="mono">goods_id</td><td>番組の一意識別子。</td></tr>
+            <tr><td class="mono">TTL</td><td>Time-to-live — キャッシュ有効時間。</td></tr>
+            <tr><td class="mono">Deep link</td><td>アプリ内特定画面へ誘導する URL。</td></tr>
+            <tr><td class="mono">Global Navigation</td><td>アプリのメインナビゲーション。</td></tr>
+          </tbody>
+        </table>
+        <div class="dd-h3 dd-square" style="margin-top:18px;">参照資料</div>
+        <ul style="font-size:22px; line-height:1.55; margin:0; padding-left:24px;">
+          <li>Phase 5.0 概要書 — <i>NOD_Phase5_Overview.pdf</i></li>
+          <li>Search API 仕様 — <i>API_Search_Goods_v1.3.md</i></li>
+          <li>UI ガイドライン — <i>NOD_UI_Guidelines.pdf</i></li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd-pageno">20</div>
+  </section>
+
+</deck-stage>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="tweaks-panel.jsx" type="text/babel"></script>
+<script src="tweaks-app.jsx" type="text/babel" data-initial='{"docTitle":"NOD 詳細設計書","phase":"2025年度下期 — Phase 5.0","docDate":"2026年1月20日","author":"NOD","headerMark":"NOD"}'></script>
+
+<script>
+(function(){
+  function apply(meta){
+    document.querySelectorAll('[data-bind]').forEach(n => {
+      const k = n.getAttribute('data-bind');
+      if (meta[k] != null) n.textContent = meta[k];
+    });
+  }
+  apply(DD_META);
+  window.addEventListener('dd-meta-changed', e => apply(e.detail));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<mxfile host="app.diagrams.net" modified="2026-04-25T00:00:00.000Z" agent="NOD" version="22.0.0">
+  <diagram name="4 System Architecture" id="arch">
+    <mxGraphModel dx="1920" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Page header -->
+        <mxCell id="hdr" value="4章　システム構成図" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Noto Sans JP;fontSize=32;fontStyle=1;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="900" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hdrline" style="endArrow=none;html=1;strokeColor=#1A1A1A;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="100" as="sourcePoint" />
+            <mxPoint x="1860" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mark" value="NOD" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Noto Sans JP;fontSize=22;fontStyle=1;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Group labels -->
+        <mxCell id="g1" value="① FIRE TV DEVICE (FIREOS 7+)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontFamily=Noto Sans JP;fontSize=16;fontStyle=1;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="140" width="500" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="② 外部システム / NHK BACKEND" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontFamily=Noto Sans JP;fontSize=16;fontStyle=1;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="140" width="500" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Device modules (left column) -->
+        <mxCell id="app" value="&lt;b&gt;NOD Fire TV アプリ&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#cccccc&quot;&gt;Android native (port from AndroidTV)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1A1A1A;strokeColor=#1A1A1A;fontColor=#FFFFFF;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="700" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ui" value="&lt;b&gt;UI レイヤー&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;Jetpack Compose / Leanback&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="290" width="335" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="&lt;b&gt;Auth モジュール&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;d-account Custom Tab&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="445" y="290" width="335" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="play" value="&lt;b&gt;再生モジュール&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;ExoPlayer + Widevine DRM&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="335" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ana" value="&lt;b&gt;Analytics&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;Adobe AEP SDK&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="445" y="420" width="335" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="crash" value="&lt;b&gt;Crash 監視&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;Crashlytics SDK&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="550" width="335" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="bill" value="&lt;b&gt;課金モジュール&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#999&quot;&gt;Phase 2 — RevenueCat / Amazon IAP&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#999;strokeWidth=2;dashed=1;fontFamily=Noto Sans JP;fontSize=18;fontColor=#999;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="445" y="550" width="335" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- External systems (right column) -->
+        <mxCell id="nhk" value="&lt;b&gt;NHK Backend&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;/api/config　(設定)&lt;br&gt;/api/program　(番組情報)&lt;br&gt;/api/contract　(契約確認)&lt;br&gt;/api/drm-license (Widevine)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="180" width="620" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="dac" value="&lt;b&gt;d-account (Docomo)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;OAuth 2.0 認証基盤&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="370" width="620" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="aep" value="&lt;b&gt;Adobe AEP&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;行動ログ収集・解析&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="480" width="620" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="fb" value="&lt;b&gt;Firebase / Crashlytics&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;クラッシュ監視 — target ≤ 0.5%&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=18;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="590" width="620" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rvs" value="&lt;b&gt;RevenueCat + Amazon RVS&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#999&quot;&gt;Phase 2 — 課金・サブスク&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#999;strokeWidth=2;dashed=1;fontFamily=Noto Sans JP;fontSize=18;fontColor=#999;align=left;spacingLeft=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="700" width="620" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Connections (with labels) -->
+        <mxCell id="e-ui-nhk" value="HTTPS / REST" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Noto Sans JP;fontSize=14;fontColor=#444;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ui" target="nhk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-auth-dac" value="OAuth 2.0" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Noto Sans JP;fontSize=14;fontColor=#444;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="auth" target="dac">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-play-nhk" value="Widevine HTTPS" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Noto Sans JP;fontSize=14;fontColor=#444;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="play" target="nhk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ana-aep" value="AEP SDK (HTTPS)" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Noto Sans JP;fontSize=14;fontColor=#444;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ana" target="aep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-crash-fb" value="Crashlytics SDK" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;fontFamily=Noto Sans JP;fontSize=14;fontColor=#444;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="crash" target="fb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-bill-rvs" value="Amazon IAP" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#999;strokeWidth=1.5;dashed=1;fontFamily=Noto Sans JP;fontSize=14;fontColor=#999;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="bill" target="rvs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Footer note -->
+        <mxCell id="note" value="※ 破線枠 = Phase 2 対象（本書対象外）" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontFamily=Noto Sans JP;fontSize=14;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="970" width="900" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="pgno" value="4" style="text;html=1;strokeColor=none;fillColor=none;align=right;fontFamily=Noto Sans JP;fontSize=14;fontColor=#999;" vertex="1" parent="1">
+          <mxGeometry x="1820" y="1010" width="40" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram name="5.2 Screen Transition" id="trans">
+    <mxGraphModel dx="1920" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="hdr2" value="5.2　画面遷移図（Phase 1 スコープ）" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontFamily=Noto Sans JP;fontSize=32;fontStyle=1;fontColor=#1A1A1A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="1200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hdrline2" style="endArrow=none;html=1;strokeColor=#1A1A1A;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="100" as="sourcePoint" />
+            <mxPoint x="1860" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mark2" value="NOD" style="text;html=1;strokeColor=none;fillColor=none;align=right;fontFamily=Noto Sans JP;fontSize=22;fontStyle=1;fontColor=#666;" vertex="1" parent="1">
+          <mxGeometry x="1700" y="50" width="160" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Entry row -->
+        <mxCell id="deep" value="&lt;b&gt;Deep Link&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;nhkondemand://…&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="splash" value="&lt;b&gt;Splash&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#ccc&quot;&gt;SP-01 [Modified]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1A1A1A;strokeColor=#1A1A1A;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="160" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="login" value="&lt;b&gt;Login&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;LG-01 [Modified]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="660" y="160" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="home" value="&lt;b&gt;Home&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;HM-01 [Modified]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="660" y="320" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="genre" value="&lt;b&gt;ジャンル一覧&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;GN-01 [Same]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="280" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="series" value="&lt;b&gt;シリーズ詳細&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;SD-01 [Same]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="280" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ep" value="&lt;b&gt;エピソード詳細&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;EP-01 [Modified]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="380" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="play2" value="&lt;b&gt;再生&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;PB-01 [Modified]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4F4F4;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="540" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="search" value="&lt;b&gt;検索&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;SR-01 [Same]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="480" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="srres" value="&lt;b&gt;検索結果&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;SR-02 [Same]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="960" y="480" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="mypage" value="&lt;b&gt;マイページ&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;MP-01 [Same]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="360" y="640" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="set" value="&lt;b&gt;設定&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#666&quot;&gt;ST-01 [Same]&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A1A1A;strokeWidth=2;fontFamily=Noto Sans JP;fontSize=16;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="660" y="640" width="220" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2" value="&lt;b&gt;Phase 2: 課金導線&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#999&quot;&gt;IAP-01〜04 / WD-01〜02 / PRE-01&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#999;strokeWidth=2;dashed=1;fontFamily=Noto Sans JP;fontSize=16;fontColor=#999;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="640" width="520" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- edges -->
+        <mxCell id="ed1" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="deep" target="splash"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed2" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="splash" target="login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed3" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="login" target="home"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed4" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="home" target="genre"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed5" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="genre" target="series"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed6" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="series" target="ep"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed7" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="ep" target="play2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed8" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="home" target="search"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed9" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="search" target="srres"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed10" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="srres" target="ep"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed11" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="home" target="mypage"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed12" style="endArrow=classic;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;" edge="1" parent="1" source="home" target="set"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed13" style="endArrow=classic;html=1;strokeColor=#999;strokeWidth=1.5;dashed=1;" edge="1" parent="1" source="play2" target="p2"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Legend -->
+        <mxCell id="leg" value="凡例：　■ アプリ起点　　▢ Modified (9画面)　　▢ Same (19画面)　　▢ Phase 2（破線）" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontFamily=Noto Sans JP;fontSize=14;fontColor=#444;" vertex="1" parent="1">
+          <mxGeometry x="60" y="940" width="1700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pgno2" value="9" style="text;html=1;strokeColor=none;fillColor=none;align=right;fontFamily=Noto Sans JP;fontSize=14;fontColor=#999;" vertex="1" parent="1">
+          <mxGeometry x="1820" y="1010" width="40" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
